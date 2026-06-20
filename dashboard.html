@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Command Center Dashboard</h2>
+        <p>Monitor resources and dispatch tasks in real-time.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- New Task Form -->
+        <div class="dashboard-panel glass-card">
+            <h3>📝 Create New Task</h3>
+            <form method="POST" action="{{ url_for('create_task') }}" class="styled-form sm-form">
+                <div class="form-group">
+                    <label>Task Title</label>
+                    <input type="text" name="title" required placeholder="e.g. Deliver Rations">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" required placeholder="Describe task requirements"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Task Location</label>
+                    <input type="text" name="location" required placeholder="e.g. South Zone Relief Camp">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Broadcast Task</button>
+            </form>
+        </div>
+
+        <!-- Task List -->
+        <div class="dashboard-panel glass-card tasks-panel">
+            <h3>🚨 Active Tasks</h3>
+            <div class="list-container">
+                {% if tasks|length == 0 %}
+                    <p class="empty-state">No tasks created yet.</p>
+                {% else %}
+                    {% for task in tasks %}
+                        <div class="list-item task-item {% if task['status'] == 'Assigned' %}task-assigned{% endif %}">
+                            <div class="item-details">
+                                <h4>{{ task['title'] }}</h4>
+                                <span class="badge {% if task['status'] == 'Pending' %}badge-warning{% else %}badge-success{% endif %}">
+                                    {{ task['status'] }}
+                                </span>
+                                <p class="meta">📍 {{ task['location'] }}</p>
+                                <p class="desc">{{ task['description'] }}</p>
+                                
+                                {% if task['status'] == 'Pending' %}
+                                <!-- Assign Form -->
+                                <form method="POST" action="{{ url_for('assign_task', task_id=task['id']) }}" class="assign-form">
+                                    <select name="volunteer_id" required>
+                                        <option value="" disabled selected>Assign to Volunteer...</option>
+                                        {% for vol in volunteers %}
+                                            {% if vol['status'] == 'Available' %}
+                                            <option value="{{ vol['id'] }}">{{ vol['name'] }} ({{ vol['location'] }} - {{ vol['skills'] }})</option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn-secondary btn-sm">Assign</button>
+                                </form>
+                                {% elif task['status'] == 'Assigned' %}
+                                    <div style="display: flex; gap: 10px; align-items: center;">
+                                        <p class="assigned-info">👨‍🔧 Assigned to: <strong>{{ task['assignee_name'] }}</strong></p>
+                                        <form method="POST" action="{{ url_for('complete_task', task_id=task['id']) }}">
+                                            <button type="submit" class="btn-primary btn-sm" style="background: var(--success); box-shadow: none; padding: 0.4rem 0.8rem; border-radius: 6px;">Mark Complete</button>
+                                        </form>
+                                    </div>
+                                {% else %}
+                                    <p class="assigned-info" style="background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.4);">✅ Completed by: <strong>{{ task['assignee_name'] }}</strong></p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Volunteer Roster -->
+        <div class="dashboard-panel glass-card roster-panel">
+            <h3>👥 Volunteer Fleet</h3>
+            <div class="list-container">
+                {% if volunteers|length == 0 %}
+                    <p class="empty-state">No volunteers registered yet.</p>
+                {% else %}
+                    {% for vol in volunteers %}
+                        <div class="list-item map-item">
+                            <div class="avatar">{{ vol['name'][:1] }}</div>
+                            <div class="item-details">
+                                <h4>{{ vol['name'] }}</h4>
+                                <div class="vol-meta">
+                                    <span class="meta">📞 {{ vol['phone'] }}</span>
+                                    <span class="meta">📍 {{ vol['location'] }}</span>
+                                </div>
+                                <span class="badge {% if vol['status'] == 'Available' %}badge-success{% else %}badge-default{% endif %}">
+                                    {{ vol['status'] }}
+                                </span>
+                                <span class="skill-tag">{{ vol['skills'] }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

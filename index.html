@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">SDG 13 • Climate Action</div>
+        <h1 class="hero-title">Respond Faster. <br><span class="text-highlight">Coordinate Better.</span></h1>
+        <p class="hero-subtitle">
+            During natural disasters, every second counts. Join our centralized Smart Volunteer network to ensure your help reaches where it's needed most efficiently.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn-primary btn-large">Become a Volunteer</a>
+            <a href="#features" class="btn-secondary btn-large">Learn More</a>
+        </div>
+    </div>
+    <div class="hero-graphic">
+        <!-- Abstract gradient circle or glassmorphism card -->
+        <div class="glass-card decorative-card">
+            <div class="card-stats">
+                <div class="stat-item">
+                    <span class="stat-value">Real</span>-Time
+                    <span class="stat-label">Coordination</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">Location</span>
+                    <span class="stat-label">Based Assignments</span>
+                </div>
+            </div>
+        </div>
+        <div class="glow-orb"></div>
+    </div>
+</section>
+
+<section id="features" class="features-section">
+    <div class="section-header">
+        <h2>Why Join The System?</h2>
+        <p>Overcoming the chaos of disaster response through structured tracking and dispatching.</p>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Location-Based Match</h3>
+            <p>We'll dispatch you to critical areas near your location, ensuring faster response times and eliminating travel delays.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Skill-Specific Tasks</h3>
+            <p>Whether you're trained in first aid, logistics, or rescue operations, we assign tasks that fit your exact skillset.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Live Coordination</h3>
+            <p>Our dashboard provides authorities a live view of available volunteers to avoid uneven distribution of manpower.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
